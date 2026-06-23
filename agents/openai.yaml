@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude to Codex Session"
+  short_description: "Import Claude sessions into Codex"
+  default_prompt: "Use $claude-to-codex-session to import this Claude Code JSONL into a resumable Codex session and validate it with a fork."

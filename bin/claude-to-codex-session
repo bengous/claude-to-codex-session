@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+repo_script="$repo_root/scripts/convert_claude_session.py"
+installed_script="${CODEX_HOME:-$HOME/.codex}/skills/claude-to-codex-session/scripts/convert_claude_session.py"
+
+if [[ -x "$repo_script" ]]; then
+	script="$repo_script"
+elif [[ -x "$installed_script" ]]; then
+	script="$installed_script"
+else
+	printf 'error: missing executable conversion script: %s\n' "$repo_script" >&2
+	printf 'error: missing executable conversion script: %s\n' "$installed_script" >&2
+	printf 'hint: run chezmoi apply or reinstall the claude-to-codex-session skill.\n' >&2
+	exit 1
+fi
+
+exec "$script" "$@"
