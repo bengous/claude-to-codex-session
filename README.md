@@ -1,5 +1,8 @@
 # claude-to-codex-session
 
+> [!IMPORTANT]
+> This project is archived. [Codex CLI 0.145.0](https://github.com/openai/codex/releases/tag/rust-v0.145.0) added native Claude Code session migration through `/import`; use it instead. This repository remains available as historical reference.
+
 Import a Claude Code JSONL transcript into local Codex session history without replaying tools.
 
 The converter preserves Claude messages, tool calls, tool results, slash-command context, and away summaries as textual Codex `response_item` entries. It also updates Codex discovery metadata so the imported thread can be found by `codex resume` and `codex fork`.
